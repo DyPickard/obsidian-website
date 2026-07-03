@@ -113,34 +113,23 @@ function initStoreBadgeTracking() {
         // Stop click/keydown from propagating down into the shadow DOM and triggering the badge's navigation
         e.stopPropagation();
 
-        let navigated = false;
         const url = 'https://apps.microsoft.com/detail/9NMRH79RP0F4?launch=true&mode=full';
 
-        const navigate = () => {
-            if (!navigated) {
-                navigated = true;
-                window.location.href = url;
-            }
-        };
-
-        // Set a fallback timeout (500ms) in case gtag fails or is blocked by an adblocker
-        const timeoutId = setTimeout(navigate, 500);
+        // Open store link in a new tab synchronously to bypass popup blockers and keep our page active
+        const newWindow = window.open(url, '_blank');
+        if (newWindow) {
+            newWindow.opener = null;
+        }
 
         if (typeof gtag === 'function') {
+            // Generate a unique transaction ID to satisfy Google Ads requirements for Purchase conversions
+            const transactionId = 'tr_ms_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
             gtag('event', 'conversion', {
                 'send_to': 'AW-18257318529/89-QCKTh1MIcEIGl4oFE',
                 'value': 1.0,
                 'currency': 'CAD',
-                'transaction_id': '',
-                'event_callback': () => {
-                    clearTimeout(timeoutId);
-                    navigate();
-                }
+                'transaction_id': transactionId
             });
-        } else {
-            // Fallback if gtag is completely missing/not defined
-            clearTimeout(timeoutId);
-            navigate();
         }
     };
 

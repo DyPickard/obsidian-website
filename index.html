@@ -40,11 +40,12 @@
         window.location = url;
         }
     };
+    var transactionId = 'tr_ms_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
     gtag('event', 'conversion', {
         'send_to': 'AW-18257318529/89-QCKTh1MIcEIGl4oFE',
         'value': 1.0,
         'currency': 'CAD',
-        'transaction_id': '',
+        'transaction_id': transactionId,
         'event_callback': callback
         // 'new_customer': true /* calculate dynamically, populate with true/false */,
     });
