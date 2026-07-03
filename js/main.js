@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
     initHeaderScroll();
     initFeatureCards();
+    initStoreBadgeTracking();
 });
 
 function prefersReducedMotion() {
@@ -102,4 +103,52 @@ function initFeatureCards() {
             card.style.removeProperty('--pointer-y');
         });
     });
+}
+
+function initStoreBadgeTracking() {
+    const fullVersionBadge = document.querySelector('ms-store-badge[productid="9NMRH79RP0F4"]');
+    if (!fullVersionBadge) return;
+
+    const handleInteraction = (e) => {
+        // Stop click/keydown from propagating down into the shadow DOM and triggering the badge's navigation
+        e.stopPropagation();
+
+        let navigated = false;
+        const url = 'https://apps.microsoft.com/detail/9NMRH79RP0F4?launch=true&mode=full';
+
+        const navigate = () => {
+            if (!navigated) {
+                navigated = true;
+                window.location.href = url;
+            }
+        };
+
+        // Set a fallback timeout (500ms) in case gtag fails or is blocked by an adblocker
+        const timeoutId = setTimeout(navigate, 500);
+
+        if (typeof gtag === 'function') {
+            gtag('event', 'conversion', {
+                'send_to': 'AW-18257318529/89-QCKTh1MIcEIGl4oFE',
+                'value': 1.0,
+                'currency': 'CAD',
+                'transaction_id': '',
+                'event_callback': () => {
+                    clearTimeout(timeoutId);
+                    navigate();
+                }
+            });
+        } else {
+            // Fallback if gtag is completely missing/not defined
+            clearTimeout(timeoutId);
+            navigate();
+        }
+    };
+
+    // Use capture phase to intercept before the web component handles the event in shadow DOM
+    fullVersionBadge.addEventListener('click', handleInteraction, true);
+    fullVersionBadge.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            handleInteraction(e);
+        }
+    }, true);
 }
