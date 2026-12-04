@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
     initHeaderScroll();
     initFeatureCards();
+    initThemePreview();
     initStoreBadgeTracking();
 });
 
@@ -101,6 +102,28 @@ function initFeatureCards() {
         card.addEventListener('mouseleave', () => {
             card.style.removeProperty('--pointer-x');
             card.style.removeProperty('--pointer-y');
+        });
+    });
+}
+
+function initThemePreview() {
+    const stack = document.querySelector('[data-theme-stack]');
+    const chips = document.querySelectorAll('[data-theme-target]');
+    if (!stack || !chips.length) return;
+
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const theme = chip.dataset.themeTarget;
+            chips.forEach(c => {
+                const active = c === chip;
+                c.classList.toggle('is-active', active);
+                c.setAttribute('aria-pressed', String(active));
+            });
+            stack.querySelectorAll('[data-theme]').forEach(img => {
+                const active = img.dataset.theme === theme;
+                img.classList.toggle('is-active', active);
+                img.setAttribute('aria-hidden', String(!active));
+            });
         });
     });
 }
