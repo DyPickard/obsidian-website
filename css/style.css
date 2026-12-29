@@ -11,7 +11,7 @@
 
     --clr-text: #111827;
     --clr-text-muted: #4b5563;
-    --clr-text-subtle: #6b7280;
+    --clr-text-subtle: #566070;
 
     /* Brand violet, matching the app's --violet-* tokens */
     --clr-primary: #7c3aed;
@@ -63,6 +63,7 @@
 
     --container-max: 72rem;
     --container-narrow: 56rem;
+    --container-gutter: clamp(1.25rem, 4vw, 2rem);
 }
 
 /* -------------------------------------------------------------------------
@@ -141,7 +142,7 @@ a:hover {
     width: 100%;
     max-width: var(--container-max);
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 2rem);
+    padding-inline: var(--container-gutter);
 }
 
 .container-small {
@@ -456,10 +457,6 @@ p {
     min-height: min(92vh, 900px);
     display: flex;
     align-items: center;
-}
-
-.hero .container {
-    max-width: 82rem;
 }
 
 .hero-grid {
@@ -795,7 +792,7 @@ p {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--clr-primary);
+    color: var(--clr-primary-dark);
     margin-bottom: var(--space-sm);
 }
 
@@ -882,7 +879,7 @@ p {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--clr-primary);
+    color: var(--clr-primary-dark);
     margin-bottom: 0.5rem;
 }
 
@@ -1292,7 +1289,7 @@ p {
 }
 
 .pricing-note a {
-    color: var(--clr-primary);
+    color: var(--clr-primary-dark);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -1377,6 +1374,9 @@ p {
 }
 
 .cta-inner {
+    /* The box itself lines up with the page content, so its gutter sits outside */
+    width: calc(100% - 2 * var(--container-gutter));
+    max-width: calc(var(--container-max) - 2 * var(--container-gutter));
     display: flex;
     align-items: center;
     justify-content: space-between;
