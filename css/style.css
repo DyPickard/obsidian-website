@@ -348,10 +348,21 @@ p {
     display: flex;
     align-items: center;
     background: var(--header-bg);
-    backdrop-filter: blur(16px) saturate(1.4);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
     border-bottom: 1px solid transparent;
     transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+/* The blur sits on a pseudo-element: backdrop-filter on the header itself would
+   trap the fixed mobile menu inside the header's own height. */
+.site-header::before,
+.header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    pointer-events: none;
 }
 
 .site-header.is-scrolled,
@@ -1199,7 +1210,16 @@ p {
 .plan-price-amount {
     font-size: 1.75rem;
     font-weight: 800;
+    color: var(--clr-text);
+}
+
+.plan-card--featured .plan-price-amount {
     color: var(--clr-primary);
+}
+
+.plan-price-note {
+    margin-left: 0.375rem;
+    font-size: 0.9375rem;
 }
 
 .plan-tagline {
@@ -1237,10 +1257,17 @@ p {
 
 .plan-action {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
     min-width: 0;
     padding-top: var(--space-md);
+}
+
+.plan-action-label {
+    margin-bottom: var(--space-xs);
+    font-weight: 600;
+    color: var(--clr-text);
 }
 
 .plan-action ms-store-badge {
@@ -1485,6 +1512,7 @@ p {
     .hero-grid,
     .hero-container {
         grid-template-columns: 1fr;
+        gap: 3rem;
         text-align: center;
     }
 
@@ -1503,7 +1531,6 @@ p {
     }
 
     .hero-visual {
-        order: -1;
         max-width: 42rem;
         margin-inline: auto;
     }
@@ -1592,13 +1619,15 @@ p {
         backdrop-filter: blur(20px);
         border-top: 1px solid var(--glass-border);
         transform: translateX(100%);
-        transition: transform var(--transition);
+        visibility: hidden;
+        transition: transform var(--transition), visibility var(--transition);
         overflow-y: auto;
         box-shadow: var(--header-shadow);
     }
 
     .site-header:has(.nav-toggle) .site-nav.is-open {
         transform: translateX(0);
+        visibility: visible;
     }
 
     .site-header:has(.nav-toggle) .nav-link,
@@ -1626,6 +1655,10 @@ p {
 }
 
 @media (max-width: 640px) {
+    .hero {
+        padding-top: calc(var(--header-height) + var(--space-xl));
+    }
+
     .plan-card {
         padding: var(--space-lg);
     }
