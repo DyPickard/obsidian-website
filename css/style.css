@@ -1052,6 +1052,12 @@ p {
     margin-bottom: var(--space-lg);
 }
 
+.showcase-copy .theme-note {
+    margin: calc(var(--space-sm) - var(--space-lg)) 0 var(--space-lg);
+    font-size: 0.9375rem;
+    text-wrap: balance;
+}
+
 .theme-chip {
     display: inline-flex;
     flex-direction: column;
@@ -1098,31 +1104,6 @@ p {
 
 .theme-stack > .device-screenshot.is-active {
     opacity: 1;
-}
-
-/* Themes band */
-.themes-band {
-    padding: var(--space-3xl) 0;
-    border-block: 1px solid var(--glass-border);
-    background: var(--clr-surface-muted);
-}
-
-.themes-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.25rem, 3vw, 2rem);
-}
-
-.themes-item {
-    margin: 0;
-}
-
-.themes-item figcaption {
-    margin-top: var(--space-sm);
-    text-align: center;
-    font-family: var(--font-serif);
-    font-size: 1.125rem;
-    color: var(--clr-text-muted);
 }
 
 .visually-hidden {
@@ -1567,10 +1548,6 @@ p {
 
     .theme-switch {
         justify-content: center;
-    }
-
-    .themes-grid {
-        grid-template-columns: 1fr;
     }
 
     .privacy-callout {
